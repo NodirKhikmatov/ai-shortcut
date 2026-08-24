@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local YouTube-to-Shorts Studio (Mac M1)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo-group">
+                <span class="logo-icon">🎬</span>
+                <div>
+                    <h1>Local YouTube-to-Shorts Studio</h1>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">100% Offline • Mac M1 Apple Silicon Accelerated</p>
+                </div>
+            </div>
+            <div class="system-badges">
+                <div class="badge"><div class="badge-dot"></div> faster-whisper</div>
+                <div class="badge"><div class="badge-dot"></div> Ollama Qwen2.5</div>
+                <div class="badge"><div class="badge-dot"></div> FFmpeg 9:16</div>
+            </div>
+        </header>
+
+        <!-- Main Input Form -->
+        <div class="input-card">
+            <div class="input-group">
+                <input type="text" id="youtubeUrl" placeholder="YouTube Video URL kiriting (masalan: https://www.youtube.com/watch?v=...)" />
+                <button id="processBtn" class="btn-primary">
+                    <span>🚀 Ishlov berishni boshlash</span>
+                </button>
+            </div>
+            <div class="options-row">
+                <div class="option-item">
+                    <label for="whisperModel">Transkripsiya Tezligi:</label>
+                    <select id="whisperModel">
+                        <option value="tiny">⚡ Ultra Tez (tiny - 5x tezroq)</option>
+                        <option value="base" selected>⚡ Tez (base - 3x tezroq, Tavsiya)</option>
+                        <option value="small">🎯 Aniqroq (small)</option>
+                    </select>
+                </div>
+                <div class="option-item">
+                    <label for="maxClips">🎮 Kliplar soni:</label>
+                    <select id="maxClips">
+                        <option value="1" selected>1 ta (Eng yaxshi round)</option>
+                        <option value="3">3 ta klip</option>
+                        <option value="5">5 ta klip</option>
+                    </select>
+                </div>
+                <div class="option-item">
+                    <label for="layoutSelect">Layout:</label>
+                    <select id="layoutSelect">
+                        <option value="blur_background" selected>Blurred Fill (Pro)</option>
+                        <option value="center_crop">Center Crop (9:16)</option>
+                    </select>
+                </div>
+                <div class="option-item" style="margin-left: auto;">
+                    <button id="resetSessionBtn" style="background: rgba(255,255,255,0.06); border: 1px solid var(--card-border); color: var(--text-muted); padding: 0.5rem 0.8rem; border-radius: var(--radius-md); cursor: pointer;">
+                        🔄 Yangi Video / Tozalash
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-Time Progress Tracker -->
+        <div id="progressCard" class="progress-card">
+            <div class="progress-header">
+                <span id="progressStage">Step 1/10: Link tekshirilmoqda...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progressBarFill" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- Shorts Gallery Grid -->
+        <div id="gallerySection" class="gallery-section" style="display: none;">
+            <h2 id="galleryTitle" style="font-size: 1.3rem; font-weight: 700;">📱 Tayyor 9:16 Shorts Videolar</h2>
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

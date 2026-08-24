@@ -1,0 +1,24 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+venv/
+.venv/
+env/
+
+# Project temporary and output files
+temp/
+output/
+*.mp4
+*.wav
+*.ass
+*.srt
+*.f140.m4a
+*.f399.mp4
+
+# IDE files
+.DS_Store
+.vscode/
+.idea/
